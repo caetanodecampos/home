@@ -6,12 +6,23 @@
     <title>Plano de Aula - Secretaria da Educação SP</title>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Open+Sans:wght@400;700&display=swap');
-
         @page {
             size: A4;
-            margin: 10mm;
+            margin: 5mm;
         }
-
+         @media print {
+            background: white;
+         }
+        .a4-container {
+            box-shadow: none;
+            width: 210mm;
+            height: 297mm;
+            padding: 10mm;
+            top: 0;
+        }
+        .no-print {
+            display: none;
+        }
         body {
             font-family: 'Roboto', 'Open Sans', calibri;
             background-color: #f2f2f2;
@@ -109,24 +120,6 @@
             overflow-y: hidden;
             color: black;
             font-weight: bold;
-        }
-
-        @media print {
-            body {
-                background: white;
-            }
-
-            .a4-container {
-                box-shadow: none;
-                width: 210mm;
-                height: 297mm;
-                padding: 10mm;
-                top: 0;
-            }
-
-            .no-print {
-                display: none;
-            }
         }
 
         .buttons {
