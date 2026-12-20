@@ -5,148 +5,333 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Plano de Aula - Secretaria da Educação SP</title>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Open+Sans:wght@400;700&display=swap');
-        @page {
-            size: A4;
-            margin: 5mm;
-        }
-         @media print {
-            background: white;
-         }
-        .a4-container {
-            box-shadow: none;
-            width: 210mm;
-            height: 297mm;
-            padding: 10mm;
-            top: 0;
-        }
-        .no-print {
-            display: none;
-        }
+    /* ==========================================
+       FONTES E CONFIGURAÇÕES GERAIS
+    ========================================== */
+
+    @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Open+Sans:wght@400;700&display=swap');
+
+    * {
+        box-sizing: border-box;
+    }
+
+    @page {
+        size: A4;
+        margin: 5mm;
+    }
+
+    body {
+        font-family: 'Roboto', 'Open Sans', Calibri, sans-serif;
+        background-color: #f2f2f2;
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        margin: 0;
+        padding: 10px;
+    }
+
+    /* ==========================================
+       CONTÊINER PRINCIPAL - FORMATO A4
+    ========================================== */
+
+    .a4-container {
+        width: 210mm;
+        max-width: 100%;
+        min-height: 297mm;
+        height: auto;
+        padding: 10mm;
+        margin: 0 auto;
+        background-color: #ffffff;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+
+        position: relative;
+    }
+
+    /* ==========================================
+       CABEÇALHO INSTITUCIONAL
+    ========================================== */
+
+    .header-table {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        margin-bottom: 10px;
+    }
+
+    .logo-container {
+        width: 100px;
+        flex-shrink: 0;
+        display: flex;
+        justify-content: center;
+    }
+
+    .logo-container img {
+        max-width: 100px;
+        height: auto;
+    }
+
+    .header-text {
+        flex-grow: 1;
+        text-align: left;
+        padding-left: 20px;
+        font-size: 12px;
+        line-height: 1.2;
+    }
+
+    /* ==========================================
+       TÍTULO DO PLANO DE AULA
+    ========================================== */
+
+    h2 {
+        text-align: center;
+        color: #2e6a80;
+        margin-top: 15px;
+        margin-bottom: 15px;
+    }
+
+    /* ==========================================
+       SEÇÕES DO FORMULÁRIO
+    ========================================== */
+
+    .section {
+        width: 100%;
+        margin-bottom: 10px;
+    }
+
+    .section label {
+        display: block;
+        font-weight: bold;
+        margin-top: 8px;
+        margin-bottom: 4px;
+    }
+
+    /* ==========================================
+       CAMPOS DE ENTRADA
+    ========================================== */
+
+    .input-field {
+        width: 100%;
+        height: 40px;
+        padding: 8px 12px;
+        border-radius: 5px;
+        border: 1px solid #ccc;
+        display: block;
+        color: black;
+        font-weight: bold;
+    }
+
+    .input-field.red-input {
+        color: red;
+        font-weight: bold;
+    }
+
+    .input-field:not(.red-input) {
+        color: black;
+        font-weight: bold;
+    }
+
+    /* ==========================================
+       CAMPOS DE TEXTO EXPANDIDOS
+    ========================================== */
+
+    .large-field {
+        width: 100%;
+        min-height: 80px;
+        height: 80px;
+        padding: 8px 12px;
+        border-radius: 5px;
+        border: 1px solid #ccc;
+
+        display: block;
+        resize: vertical;
+        overflow-y: auto;
+
+        color: black;
+        font-family: inherit;
+        font-size: 14px;
+        font-weight: bold;
+        line-height: 1.4;
+
+        margin-bottom: 10px;
+    }
+
+    /* ==========================================
+       ÁREA DOS BOTÕES
+    ========================================== */
+
+    .buttons {
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+
+        gap: 10px;
+        margin-top: 20px;
+        padding-top: 15px;
+
+        flex-shrink: 0;
+        position: relative;
+        clear: both;
+    }
+
+    .buttons button {
+        flex: 1;
+        min-width: 150px;
+        padding: 10px;
+
+        font-family: inherit;
+        font-size: 14px;
+        font-weight: bold;
+
+        color: white;
+        background-color: #2e6a80;
+
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+
+        transition: background-color 0.2s ease;
+    }
+
+    .buttons button:hover {
+        background-color: #1e4a5c;
+    }
+
+    .buttons button:focus-visible {
+        outline: 3px solid #1e4a5c;
+        outline-offset: 3px;
+    }
+
+    /* ==========================================
+       QUEBRA DE PÁGINA
+    ========================================== */
+
+    .page-break {
+        break-before: page;
+        page-break-before: always;
+    }
+
+    /* ==========================================
+       RESPONSIVIDADE
+    ========================================== */
+
+    @media screen and (max-width: 768px) {
+
         body {
-            font-family: 'Roboto', 'Open Sans', calibri;
-            background-color: #f2f2f2;
-            display: flex;
-            justify-content: center;
-            align-items: flex-start;
-            margin: 0;
-            padding: 10px;
+            padding: 5px;
         }
 
         .a4-container {
-            width: 210mm;
-            height: 297mm;
-            background: white;
-            padding: 10mm;
-            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-            display: flex;
-            flex-direction: column;
-            justify-content: flex-start;
-            position: absolute;
-            top: 5mm;
-            left: 50%;
-            transform: translateX(-50%);
+            width: 100%;
+            min-height: auto;
+            padding: 15px;
         }
 
         .header-table {
-            width: 100%;
-            display: flex;
-            align-items: center;
-            margin-bottom: 10px;
-        }
-
-        .logo-container {
-            width: 100px;
-            display: flex;
-            justify-content: center;
-        }
-
-        .logo-container img {
-            max-width: 100px;
-            height: auto;
+            flex-direction: column;
+            text-align: center;
         }
 
         .header-text {
-            flex-grow: 1;
-            text-align: left;
-            padding-left: 20px;
-            font-size: 12px;
-            line-height: 0.8;
+            padding-left: 0;
+            text-align: center;
         }
 
-        h2 {
-            text-align: center;
-            color: #2e6a80;
-            margin-top: 15px;
+        .buttons {
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        .buttons button {
+            width: 100%;
+            min-width: 0;
+            flex: 0 0 auto;
+        }
+    }
+
+    /* ==========================================
+       CONFIGURAÇÕES DE IMPRESSÃO E PDF
+    ========================================== */
+
+    @media print {
+
+        html,
+        body {
+            width: 100%;
+            margin: 0;
+            padding: 0;
+            background: white;
+        }
+
+        body {
+            display: block;
+        }
+
+        .a4-container {
+            width: 100%;
+            max-width: 100%;
+            min-height: 0;
+            height: auto;
+
+            padding: 0;
+            margin: 0;
+
+            background: white;
+            box-shadow: none;
+
+            display: block;
+            position: static;
+            transform: none;
+        }
+
+        .buttons,
+        .no-print {
+            display: none !important;
         }
 
         .section {
-            margin-bottom: 10px;
+            break-inside: auto;
+            page-break-inside: auto;
         }
 
         .section label {
-            font-weight: bold;
+            break-after: avoid;
+            page-break-after: avoid;
         }
 
         .input-field {
-            width: calc(100% - 20px);
-            height: 40px;
-            padding: 8px 12px;
-            border-radius: 5px;
-            border: 1px solid #ccc;
-            box-sizing: border-box;
-            display: block;
+            color: black;
+            print-color-adjust: exact;
+            -webkit-print-color-adjust: exact;
         }
 
         .input-field.red-input {
             color: red;
-            font-weight: bold;
-        }
-
-        .input-field:not(.red-input) {
-            color: black;
-            font-weight: bold;
         }
 
         .large-field {
-            width: calc(100% - 20px);
-            height: 80px;
-            padding: 8px 12px;
-            border-radius: 5px;
-            border: 1px solid #ccc;
-            box-sizing: border-box;
-            display: block;
             resize: none;
-            overflow-y: hidden;
-            color: black;
-            font-weight: bold;
+            overflow: hidden;
+            background: white;
         }
 
-        .buttons {
-            display: flex;
-            justify-content: space-between;
-            margin-top: 15px;
-        }
-
-        .buttons button {
-            padding: 10px;
-            font-size: 14px;
-            color: white;
-            background-color: #2e6a80;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-        }
-
-        .buttons button:hover {
-            background-color: #1e4a5c;
+        .header-table {
+            break-inside: avoid;
+            page-break-inside: avoid;
         }
 
         .page-break {
+            break-before: page;
             page-break-before: always;
         }
-    </style>
+    }
 
+</style>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.9.2/html2pdf.bundle.min.js"></script>
     <script>
         document.addEventListener("DOMContentLoaded", function () {
@@ -244,11 +429,11 @@
 
         <div class="page-break"></div>
 
-        <div class="buttons">
-            <button onclick="printPDF()">Salvar em PDF</button>
-            <button onclick="saveAndSendAsPDF()">Enviar o Plano de Aula</button>
-            <button onclick="startNew()">Iniciar Novo Plano</button>
-        </div>
+       <div class="buttons no-print">
+    <button onclick="printPDF()">Salvar em PDF</button>
+    <button onclick="saveAndSendAsPDF()">Enviar o Plano de Aula</button>
+    <button onclick="startNew()">Iniciar Novo Plano</button>
+</div>
     </div>
 </body>
 </html>
