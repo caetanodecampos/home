@@ -106,71 +106,113 @@
         margin-bottom: 15px;
     }
 
-    /* ==========================================
-       SEÇÕES DO FORMULÁRIO
-    ========================================== */
+/* ==========================================
+   SEÇÕES DO FORMULÁRIO
+========================================== */
 
-    .section {
-        width: 100%;
-        margin-bottom: 10px;
+.section {
+    width: 100%;
+    margin-bottom: 10px;
+}
+
+.section label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-top: 8px;
+    margin-bottom: 4px;
+}
+
+/* ==========================================
+   CAMPOS DE ENTRADA
+========================================== */
+
+.input-field {
+    width: 100%;
+    height: 40px;
+    padding: 8px 12px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    display: block;
+
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 400;
+    text-transform: none;
+    color: black;
+}
+
+/* Campos com texto vermelho */
+.input-field.red-input {
+    color: red;
+    font-weight: 400;
+}
+
+/* Campos com texto preto */
+.input-field:not(.red-input) {
+    color: black;
+    font-weight: 400;
+}
+
+/* ==========================================
+   CAMPOS DE TEXTO EXPANDIDOS
+========================================== */
+
+.large-field {
+    width: 100%;
+    min-height: 80px;
+    height: 80px;
+    padding: 8px 12px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+
+    display: block;
+    resize: vertical;
+    overflow-y: auto;
+
+    color: black;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 400;
+    text-transform: none;
+    line-height: 1.4;
+
+    margin-bottom: 10px;
+}
+
+/* ==========================================
+   CAMPOS LADO A LADO
+========================================== */
+
+.campos-linha .campo label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+/* ==========================================
+   PADRONIZAÇÃO NA IMPRESSÃO
+========================================== */
+
+@media print {
+
+    .section label,
+    .campos-linha .campo label {
+        font-size: 11px !important;
+        font-weight: 700 !important;
+        text-transform: uppercase !important;
     }
 
-    .section label {
-        display: block;
-        font-weight: bold;
-        margin-top: 8px;
-        margin-bottom: 4px;
-    }
-
-    /* ==========================================
-       CAMPOS DE ENTRADA
-    ========================================== */
-
-    .input-field {
-        width: 100%;
-        height: 40px;
-        padding: 8px 12px;
-        border-radius: 5px;
-        border: 1px solid #ccc;
-        display: block;
-        color: black;
-        font-weight: bold;
-    }
-
-    .input-field.red-input {
-        color: red;
-        font-weight: bold;
-    }
-
-    .input-field:not(.red-input) {
-        color: black;
-        font-weight: bold;
-    }
-
-    /* ==========================================
-       CAMPOS DE TEXTO EXPANDIDOS
-    ========================================== */
-
+    .input-field,
+    .input-field.red-input,
+    .input-field:not(.red-input),
     .large-field {
-        width: 100%;
-        min-height: 80px;
-        height: 80px;
-        padding: 8px 12px;
-        border-radius: 5px;
-        border: 1px solid #ccc;
-
-        display: block;
-        resize: vertical;
-        overflow-y: auto;
-
-        color: black;
-        font-family: inherit;
-        font-size: 14px;
-        font-weight: bold;
-        line-height: 1.4;
-
-        margin-bottom: 10px;
+        font-size: 11px !important;
+        font-weight: 400 !important;
+        text-transform: none !important;
     }
+}
 /* CAMPOS LADO A LADO */
 
 .campos-linha {
