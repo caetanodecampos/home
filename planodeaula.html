@@ -254,11 +254,9 @@
        QUEBRA DE PÁGINA
     ========================================== */
 
-    .page-break {
-        break-before: page;
-        page-break-before: always;
-    }
-
+.page-break {
+    display: none !important;
+}
     /* ==========================================
        RESPONSIVIDADE
     ========================================== */
@@ -303,6 +301,15 @@
 
     @media print {
 
+        .header-text {
+        font-size: 10px !important;
+        line-height: 1.1 !important;
+       }
+
+        .header-text p {
+        margin: 0 !important;
+        padding: 0 !important;
+       }
         html,
         body {
             width: 100%;
@@ -310,6 +317,36 @@
             padding: 0;
             background: white;
         }
+.section {
+    margin-bottom: 3px !important;
+}
+
+.section label {
+    font-size: 10px !important;
+    margin: 3px 0 2px !important;
+}
+
+.input-field {
+    height: 25px !important;
+    padding: 3px 6px !important;
+    font-size: 10px !important;
+}
+
+.large-field {
+    height: 48px !important;
+    min-height: 48px !important;
+    padding: 3px 6px !important;
+    margin-bottom: 3px !important;
+    font-size: 10px !important;
+    line-height: 1.1 !important;
+    resize: none !important;
+    overflow: hidden !important;
+}
+
+h2 {
+    font-size: 16px !important;
+    margin: 6px 0 !important;
+}
 
         body {
             display: block;
