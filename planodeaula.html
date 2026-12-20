@@ -299,6 +299,73 @@
 .page-break {
     display: none !important;
 }
+ /* ==========================================
+   ESPAÇAMENTO ENTRE CAMPOS E RÓTULOS
+========================================== */
+
+.section > .input-field {
+    margin-bottom: 6px;
+}
+
+.section > .large-field {
+    margin-bottom: 10px;
+}
+
+.campos-linha {
+    margin-bottom: 6px;
+}
+
+.section label {
+    margin-top: 6px;
+    margin-bottom: 4px;
+}
+
+/* ==========================================
+   CAMPO DATA DO PLANO
+========================================== */
+
+.campo-data {
+    width: 100%;
+    margin-top: 8px;
+    margin-bottom: 10px;
+}
+
+.campo-data label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+}
+
+.campo-data input[type="date"] {
+    width: 180px;
+    max-width: 100%;
+    height: 35px;
+    padding: 5px 8px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background: white;
+    color: black;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 400;
+    box-sizing: border-box;
+    cursor: pointer;
+}
+
+/* Impressão */
+@media print {
+    .campo-data {
+        margin-top: 5px;
+        margin-bottom: 5px;
+    }
+
+    .campo-data input[type="date"] {
+        height: 25px;
+        font-size: 11px;
+    }
+}    
     /* ==========================================
        RESPONSIVIDADE
     ========================================== */
@@ -488,10 +555,12 @@ h2 {
             window.print();
         }
 
-        function startNew() {
-            document.querySelectorAll('.input-field, .large-field').forEach(field => field.value = '');
-            alert('Novo plano de aula iniciado');
-        }
+       function startNew() {
+    document.querySelectorAll('.input-field, .large-field')
+        .forEach(field => field.value = '');
+
+    alert('Novo plano de aula iniciado');
+}
     </script>
 </head>
 
@@ -568,7 +637,21 @@ h2 {
             <label for="bibliography">Bibliografia:</label>
             <textarea id="bibliography" class="large-field" placeholder="Digite a bibliografia"></textarea>
         </div>
+<!-- ==========================================
+     DATA DO PLANO DE AULA
+========================================== -->
 
+<div class="section campo-data">
+    <label for="plan-date">DATA DO PLANO:</label>
+
+    <input
+        type="date"
+        id="plan-date"
+        name="plan-date"
+        class="input-field"
+        aria-label="Data do Plano de Aula"
+    >
+</div>
         <div class="page-break"></div>
 
        <div class="buttons no-print">
