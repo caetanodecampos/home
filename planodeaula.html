@@ -518,26 +518,53 @@ h2 {
             break-before: page;
             page-break-before: always;
         }
-    }
+
+        /* TEXTO DIGITADO SEM NEGRITO */
+
+         input.input-field,
+        textarea.large-field,
+        input.input-field.red-input,
+        input[type="date"] {
+        font-weight: 400 !important;
+        font-size: 11px !important;
+        text-transform: none !important;
+        }
+
+        /* RÓTULOS EM NEGRITO E CAIXA ALTA */
+
+        .section label,
+        .campos-linha label,
+        .campo-data label {
+        font-weight: 700 !important;
+        font-size: 11px !important;
+        text-transform: uppercase !important;
+        }
+
+        }
 
 </style>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.9.2/html2pdf.bundle.min.js"></script>
     <script>
-        document.addEventListener("DOMContentLoaded", function () {
-            document.querySelectorAll(".input-field, .large-field").forEach(field => {
-                field.addEventListener("input", function () {
-                    if (this.classList.contains("red-input")) {
-                        this.style.color = this.value.trim() !== "" ? "red" : "black";
-                        this.style.fontWeight = this.value.trim() !== "" ? "bold" : "normal";
-                    } else {
-                        this.style.color = "black";
-                        this.style.fontWeight = "bold";
-                    }
-                });
+      document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll(".input-field, .large-field")
+        .forEach(field => {
+            // Remove qualquer negrito aplicado diretamente
+            field.style.fontWeight = "400";
+            field.addEventListener("input", function () {
+                // Mantém o texto sem negrito
+                this.style.fontWeight = "400";
+                // Preserva a cor original dos campos
+                if (this.classList.contains("red-input")) {
+                    this.style.color = this.value.trim() !== ""
+                        ? "red"
+                        : "black";
+                } else {
+                    this.style.color = "black";
+                }
             });
         });
-
-        function saveAndSendAsPDF() {
+});
+            function saveAndSendAsPDF() {
             const element = document.querySelector('.a4-container');
 
             const opt = {
